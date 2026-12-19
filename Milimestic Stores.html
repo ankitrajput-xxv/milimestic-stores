@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milimestic Stores</title>
+<meta name="claude:search" content="Milimestic Stores: a minimalist four-page website for a small shop with Home, Shop, About and Contact pages. Soft grey and stone tones with a muted sage accent. The shop owner can sign in through the viewer to edit prices, add products and upload product photos.">
+<style>
+:root{
+  --bg:#eeede9; --panel:#e4e2dc; --text:#232323; --muted:#7d7a72; --line:#d3d0c8; --accent:#7f8c78; --on-accent:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1a1a19;--panel:#242422;--text:#ecebe6;--muted:#9a978e;--line:#33332f;--accent:#a3b19b;--on-accent:#1a1a19}
+}
+:root[data-theme="dark"]{--bg:#1a1a19;--panel:#242422;--text:#ecebe6;--muted:#9a978e;--line:#33332f;--accent:#a3b19b;--on-accent:#1a1a19}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.7 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em}
+body.owner{padding-bottom:96px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-family:Georgia,serif;font-size:1.15rem;text-decoration:none;letter-spacing:.04em}
+.links{display:flex;gap:16px}
+.links a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:4px 0;border-bottom:1px solid transparent}
+.links a.on{color:var(--text);border-bottom-color:var(--text)}
+.view{display:none;padding:48px 0 72px}
+.view.on{display:block}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.1;margin-bottom:20px;max-width:12em}
+h2{font-size:1.9rem;line-height:1.2;margin-bottom:16px}
+.lead{color:var(--muted);max-width:30em;margin:0 0 32px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:13px 28px;border-radius:999px;text-decoration:none;font-size:.95rem}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line);margin-left:8px}
+.hero-art{margin-top:48px;aspect-ratio:16/9;background:var(--panel);border-radius:4px;position:relative;overflow:hidden}
+.hero-art i{position:absolute;border-radius:50%}
+.hero-art i:nth-child(1){width:38%;aspect-ratio:1;background:var(--accent);opacity:.55;left:12%;top:18%}
+.hero-art i:nth-child(2){width:22%;aspect-ratio:1;background:var(--text);opacity:.12;left:42%;top:42%}
+.hero-art i:nth-child(3){width:14%;aspect-ratio:1;border:1px solid var(--muted);right:14%;top:16%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px;margin-top:32px}
+.card .img{aspect-ratio:4/5;background:var(--panel);border-radius:4px;margin-bottom:12px;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card:nth-child(2n) .img{background:color-mix(in srgb,var(--accent) 35%,var(--panel))}
+.card:nth-child(3n) .img{background:color-mix(in srgb,var(--text) 10%,var(--panel))}
+.card h3{font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.card input[type=text]{width:100%;font:inherit;font-size:.95rem;padding:9px 10px;margin-top:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:6px}
+.card .tools{display:flex;gap:8px;margin-top:8px}
+.mini{flex:1;text-align:center;font-size:.85rem;padding:8px 6px;border:1px solid var(--line);background:none;color:var(--text);border-radius:6px;cursor:pointer;font-family:inherit}
+.empty{color:var(--muted);grid-column:1/-1}
+.search{width:100%;font:inherit;padding:13px 18px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;margin-top:-8px}
+.search::placeholder{color:var(--muted)}
+.cols{display:grid;gap:32px;margin-top:40px}
+.cols h3{font-size:1.15rem;margin-bottom:6px}
+.cols p{margin:0;color:var(--muted)}
+.rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows span:last-child{color:var(--muted)}
+.contact a.big{display:block;font-family:Georgia,serif;font-size:1.4rem;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact small{display:block;color:var(--muted);font-family:"Helvetica Neue",Arial,sans-serif;font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem}
+#ownerbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+#ownerbar button{font:inherit;font-size:.92rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+#ownerbar button.main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#ownerbar button:disabled{opacity:.5}
+#status{font-size:.85rem;color:var(--muted);width:100%;text-align:center}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">Milimestic Stores</a>
+    <nav class="links">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#shop" data-v="shop">Shop</a>
+      <a href="#about" data-v="about">About</a>
+      <a href="#contact" data-v="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-home">
+    <h1>Simple things, chosen with care.</h1>
+    <p class="lead">A small shop for everyday objects that feel calm and last long.</p>
+    <a class="btn" href="#shop">Browse the shop</a><a class="btn ghost" href="#about">Our story</a>
+    <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="view" id="v-shop">
+    <h2>The shop</h2>
+    <p class="lead">A few favorites from Milimestic Stores.</p>
+    <input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" id="v-about">
+    <h2>About us</h2>
+    <p class="lead">Milimestic Stores keeps things simple: good products at fair prices, described honestly, from a shop you can trust.</p>
+    <div class="cols">
+      <div><h3>Fair prices</h3><p>We buy smart and keep our costs low, so you pay less without paying for things you don't need.</p></div>
+      <div><h3>Quality checked</h3><p>We test every product ourselves before we sell it, and we remove anything that disappoints.</p></div>
+      <div><h3>Honest and easy</h3><p>Real photos, clear descriptions, and a simple return promise. The price you see is the price you pay.</p></div>
+    </div>
+  </section>
+
+  <section class="view contact" id="v-contact">
+    <h2>Say hello</h2>
+    <p class="lead">Questions, orders, or just a hello. We reply within a day.</p>
+    <a class="big" href="mailto:ankit7269082990@gmail.com">ankit7269082990@gmail.com<small>Email us</small></a>
+    <a class="big" href="tel:+10000000000">+1 000 000 0000<small>Call or text</small></a>
+    <a class="big" href="https://www.google.com/maps/search/?api=1&query=Medical+Road+Gorakhpur+Uttar+Pradesh" target="_blank" rel="noopener">Medical Road, Gorakhpur, Uttar Pradesh<small>Visit the shop</small></a>
+    <div class="rows" style="margin-top:32px">
+      <div><span>Mon – Fri</span><span>9:00 – 18:00</span></div>
+      <div><span>Saturday</span><span>10:00 – 16:00</span></div>
+      <div><span>Sunday</span><span>Closed</span></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Milimestic Stores</div></footer>
+<div id="ownerbar" hidden></div>
+
+<script type="application/json" id="state">{"products":[{"id":"p1","name":"Product one","price":"$18","img":""},{"id":"p2","name":"Product two","price":"$24","img":""},{"id":"p3","name":"Product three","price":"$32","img":""},{"id":"p4","name":"Product four","price":"$15","img":""},{"id":"p5","name":"Product five","price":"$40","img":""},{"id":"p6","name":"Product six","price":"$28","img":""}]}</script>
+<script id="app">
+(function(){
+  var names=["home","shop","about","contact"];
+  var state;
+  try{state=JSON.parse(document.getElementById("state").textContent);}catch(e){state={products:[]};}
+  var saved=JSON.stringify(state);
+  var grid=document.getElementById("grid");
+  var bar=document.getElementById("ownerbar");
+  var editing=false,artifact=null,assets=null,q="";
+
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(names.indexOf(h)<0)h="home";
+    names.forEach(function(n){
+      document.getElementById("v-"+n).classList.toggle("on",n===h);
+      document.querySelector('[data-v="'+n+'"]').classList.toggle("on",n===h);
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);
+  show();
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function setStatus(t){var s=document.getElementById("status");if(s)s.textContent=t||"";}
+
+  function render(){
+    grid.textContent="";
+    var shown=state.products.filter(function(p){return editing||!q||(p.name+" "+p.price).toLowerCase().indexOf(q)>-1;});
+    if(!shown.length){grid.appendChild(el("p","empty",!state.products.length?(editing?"No products yet. Tap Add product.":"New products are coming soon."):"No products match your search."));}
+    state.products.forEach(function(p,i){
+      if(!editing&&q&&(p.name+" "+p.price).toLowerCase().indexOf(q)<0)return;
+      var card=el("div","card");
+      var box=el("div","img");
+      if(p.img){var im=document.createElement("img");im.src="/_blob/"+p.img;im.alt=p.name;box.appendChild(im);}
+      card.appendChild(box);
+      if(editing){
+        var n=el("input");n.type="text";n.value=p.name;n.placeholder="Product name";n.setAttribute("aria-label","Product name");
+        n.addEventListener("input",function(){p.name=n.value;});
+        var pr=el("input");pr.type="text";pr.value=p.price;pr.placeholder="Price, like $18";pr.setAttribute("aria-label","Price");
+        pr.addEventListener("input",function(){p.price=pr.value;});
+        var tools=el("div","tools");
+        var up=el("button","mini",p.img?"Change photo":"Add photo");up.type="button";
+        var file=el("input");file.type="file";file.accept="image/*";file.hidden=true;
+        up.addEventListener("click",function(){file.click();});
+        file.addEventListener("change",function(){if(file.files[0])uploadPhoto(file.files[0],p);});
+        var rm=el("button","mini","Remove");rm.type="button";
+        rm.addEventListener("click",function(){state.products.splice(i,1);render();});
+        tools.appendChild(up);tools.appendChild(rm);
+        card.appendChild(n);card.appendChild(pr);card.appendChild(tools);card.appendChild(file);
+      }else{
+        card.appendChild(el("h3",null,p.name));
+        card.appendChild(el("p",null,p.price));
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  function shrink(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var max=1000,s=Math.min(1,max/Math.max(img.width,img.height));
+        var c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){b?resolve(b):reject(new Error("Could not read image"));},"image/jpeg",.85);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("Could not read image"));};
+      img.src=url;
+    });
+  }
+
+  function uploadPhoto(file,p){
+    if(!assets){setStatus("Photo upload is not available for this account.");return;}
+    setStatus("Uploading photo…");
+    shrink(file).then(function(b){return assets.upload(b);}).then(function(r){
+      p.img=r.id;setStatus("Photo added. Tap Save changes when done.");render();
+    }).catch(function(e){setStatus("Photo failed: "+((e&&e.message)||"try again"));});
+  }
+
+  function buildDoc(){
+    var c=document.documentElement.cloneNode(true);
+    c.removeAttribute("data-theme");
+    c.querySelector("#grid").innerHTML="";
+    var ob=c.querySelector("#ownerbar");ob.innerHTML="";ob.setAttribute("hidden","");
+    c.querySelectorAll(".on").forEach(function(e){e.classList.remove("on");});
+    c.querySelector("body").className="";
+    c.querySelectorAll("script").forEach(function(s){if(s.id!=="app"&&s.id!=="state")s.remove();});
+    c.querySelector("#state").textContent=JSON.stringify(state).replace(/</g,"\\u003c");
+    return "<!DOCTYPE html>\n"+c.outerHTML;
+  }
+
+  function drawBar(){
+    bar.textContent="";
+    if(!editing){
+      var e=el("button","main","Edit shop");e.type="button";
+      e.addEventListener("click",function(){editing=true;location.hash="#shop";render();drawBar();});
+      bar.appendChild(e);
+    }else{
+      var add=el("button",null,"Add product");add.type="button";
+      add.addEventListener("click",function(){
+        state.products.push({id:"p"+Date.now(),name:"New product",price:"$0",img:""});render();
+      });
+      var sv=el("button","main","Save changes");sv.type="button";
+      sv.addEventListener("click",function(){
+        sv.disabled=true;setStatus("Saving…");
+        artifact.publish(buildDoc()).catch(function(err){
+          sv.disabled=false;
+          setStatus(err&&err.code==="conflict"?"Someone else saved first. Reloading…":"Could not save: "+((err&&err.message)||"try again"));
+        });
+      });
+      var ds=el("button",null,"Discard");ds.type="button";
+      ds.addEventListener("click",function(){state=JSON.parse(saved);editing=false;render();drawBar();});
+      bar.appendChild(add);bar.appendChild(sv);bar.appendChild(ds);
+    }
+    var st=el("div");st.id="status";bar.appendChild(st);
+  }
+
+  document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render();});
+  render();
+
+  if(window.claude&&claude.use){
+    (async function(){
+      try{
+        var user=await claude.use("user");
+        var can=user?await user.canEdit():false;
+        if(!can)return;
+        artifact=await claude.use("artifact");
+        assets=await claude.use("assets");
+        if(!artifact)return;
+        document.body.classList.add("owner");
+        bar.removeAttribute("hidden");
+        drawBar();
+      }catch(e){}
+    })();
+  }
+})();
+</script>
+</body>
+</html>
